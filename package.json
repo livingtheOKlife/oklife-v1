@@ -2,9 +2,13 @@
   "name": "oklife",
   "version": "1.0.0",
   "description": "social media application that tracks diet and fitness",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server/index.js",
+    "server": "nodemon server/index.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
   },
   "repository": {
     "type": "git",
@@ -23,5 +27,9 @@
   "bugs": {
     "url": "https://github.com/livingtheOKlife/oklife-v1/issues"
   },
-  "homepage": "https://github.com/livingtheOKlife/oklife-v1#readme"
+  "homepage": "https://github.com/livingtheOKlife/oklife-v1#readme",
+  "devDependencies": {
+    "concurrently": "^10.0.4",
+    "nodemon": "^3.1.14"
+  }
 }
