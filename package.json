@@ -1,0 +1,27 @@
+{
+  "name": "oklife",
+  "version": "1.0.0",
+  "description": "social media application that tracks diet and fitness",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/livingtheOKlife/oklife-v1.git"
+  },
+  "keywords": [
+    "social",
+    "media",
+    "diet",
+    "fitness",
+    "tracker",
+    "application"
+  ],
+  "author": "livingtheOKlife",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/livingtheOKlife/oklife-v1/issues"
+  },
+  "homepage": "https://github.com/livingtheOKlife/oklife-v1#readme"
+}
