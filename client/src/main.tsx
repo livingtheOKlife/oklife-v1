@@ -1,14 +1,30 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Provider } from 'react-redux'
+import { createBrowserRouter, createRoutesFromElements, Navigate, Route, RouterProvider } from 'react-router-dom'
 import store from './store.ts'
+import { AppProvider } from './app/AppProvider.tsx'
 import './index.css'
 import App from './App.tsx'
+import HomePage from './pages/HomePage.tsx'
+import PageNotFoundPage from './pages/PageNotFoundPage.tsx'
+
+const router = createBrowserRouter(
+  createRoutesFromElements(
+    <Route path='/' element={<App />}>
+      <Route index path='/' element={<HomePage />} />
+      <Route path='/page-not-found' element={<PageNotFoundPage />} />
+      <Route path='/*' element={<Navigate to="/page-not-found" replace />} />
+    </Route>
+  )
+)
 
 createRoot(document.getElementById('root')!).render(
   <Provider store={store}>
-    <StrictMode>
-      <App />
-    </StrictMode>
+    <AppProvider>
+      <StrictMode>
+        <RouterProvider router={router} />
+      </StrictMode>
+    </AppProvider>
   </Provider>
 )
