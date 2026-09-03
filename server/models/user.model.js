@@ -6,6 +6,9 @@ const userSchema = mongoose.Schema(
     username: {
       type: String,
       required: true,
+      unique: true,
+      min: 2,
+      max: 16,
       trim: true,
     },
     email: {
@@ -18,7 +21,15 @@ const userSchema = mongoose.Schema(
     password: {
       type: String,
       required: true,
+      min: 6,
+      max: 50,
     },
+    isVerified: {
+      type: Boolean,
+      default: false,
+    },
+    verificationToken: String,
+    verificationExpiry: Date,
   },
   { timestamps: true },
 )
