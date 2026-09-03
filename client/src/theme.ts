@@ -127,6 +127,12 @@ export const lightModeTheme = {
     text: {
       primary: tokens.text.dark,
       secondary: tokens.text.light,
+    },
+    error: {
+      main: tokens.wheel.red.main
+    },
+    success: {
+      main: tokens.wheel.green.main
     }
   },
   typography: {
@@ -211,6 +217,12 @@ export const darkModeTheme = {
     text: {
       primary: tokens.text.light,
       secondary: tokens.text.dark,
+    },
+    error: {
+      main: tokens.wheel.red.main
+    },
+    success: {
+      main: tokens.wheel.green.main
     }
   },
   typography: {

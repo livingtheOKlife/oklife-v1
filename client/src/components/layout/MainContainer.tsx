@@ -6,10 +6,12 @@ type Props = {
 
 const MainContainer = (props: Props) => {
   return (
-    <Box component='main' id="main-container" style={{
-      justifyContent: 'space-between',
+    <Box component='main' id='main-container' style={{
+      display: 'flex',
+      flexDirection: 'column',
       height: '100%',
       width: '100%',
+      padding: '0 1rem 1rem 1rem',
       overflowY: 'scroll'
     }}>
       {props.children}

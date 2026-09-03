@@ -28,6 +28,20 @@ button:disabled, a:disabled {
   cursor: auto;
 }
 
+input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+}
+
+input[type=number] {
+  padding: 1rem 0;
+  font-size: 24px;
+  text-align: center;
+  caret-color: transparent;
+  -moz-appearance: textfield;
+}
+
 input::-ms-reveal,
 input::-ms-clear {
   display: none;
@@ -40,4 +54,64 @@ input::-ms-clear {
   height: 100dvh;
   width: 100dvw;
   overflow: hidden;
+}
+
+@keyframes toast-pop {
+
+  0% {
+
+    transform: translateY(-88px);
+
+  }
+
+  7% {
+
+    transform: translateY(8px);
+
+  }
+
+  10% {
+
+    transform: translateY(0);
+
+  }
+
+  90% {
+
+    opacity: 1;
+
+  }
+
+  100% {
+
+    opacity: 0;
+
+  }
+
+}
+
+@keyframes progress-bar-drain {
+
+  0% {
+
+    width: 100%;
+
+  }
+
+  100% {
+
+    width: 0%;
+
+  }
+
+}
+
+@keyframes rotate {
+      
+  100% {
+    
+    rotate: -360deg;
+    
+  }
+  
 }

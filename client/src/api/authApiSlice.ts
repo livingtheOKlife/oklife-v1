@@ -1,7 +1,15 @@
 import { apiSlice } from './apiSlice'
 
 export const authApiSlice = apiSlice.injectEndpoints({
-  endpoints: (builder) => ({})
+  endpoints: (builder) => ({
+    createAccount: builder.mutation({
+      query: (data) => ({
+        url: '/api/auth/create-account',
+        method: 'POST',
+        body: data
+      })
+    })
+  })
 })
 
-export const {} = authApiSlice
+export const { useCreateAccountMutation } = authApiSlice

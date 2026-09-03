@@ -7,7 +7,7 @@ const ModalContainer = () => {
   } = useAppContext()
   return state.modal && 
     <AbsoluteFull component='aside' id='modal-container' sx={{
-      padding: '24px',
+      padding: '1.5rem',
       animation: 'fade-in 0.08s forwards ease-in-out'
     }}>ModalContainer</AbsoluteFull>
 }
