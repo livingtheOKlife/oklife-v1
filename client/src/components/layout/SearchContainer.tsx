@@ -7,7 +7,7 @@ const SearchContainer = () => {
     state,
   } = useAppContext()
   return state.search && 
-    <Box component='main' id="main-container" style={{
+    <Box component='main' id='main-container' style={{
       position: 'absolute',
       top:'1rem',
       alignSelf:'center',

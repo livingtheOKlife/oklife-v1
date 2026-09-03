@@ -12,6 +12,7 @@ import MainContainer from '../components/layout/MainContainer'
 import FormWidget from '../components/shared/forms/FormWidget'
 import { FormControl } from '../components/shared/forms/FormControl'
 import FormLabel from '../components/shared/forms/FormLabel'
+import FormError from '../components/shared/forms/FormError'
 import FormButton from '../components/shared/forms/FormButton'
 import Spinner from '../components/shared/Spinner'
 
@@ -89,11 +90,7 @@ const CreateAccountPage = () => {
             })
           } />
           {
-            errors.username && <span style={{
-              padding: '0 1rem',
-              fontSize: '0.7rem',
-              color: palette.error.main
-            }}>{errors.username.message}</span>
+            errors.username && <FormError>{errors.username.message}</FormError>
           }
         </FormControl>
         <FormControl component='div'>
@@ -111,11 +108,7 @@ const CreateAccountPage = () => {
             })
           } />
           {
-            errors.email && <span style={{
-              padding: '0 1rem',
-              fontSize: '0.7rem',
-              color: palette.error.main
-            }}>{errors.email.message}</span>
+            errors.email && <FormError>{errors.email.message}</FormError>
           }
         </FormControl>
         <FormControl component='div'>
@@ -152,11 +145,7 @@ const CreateAccountPage = () => {
             </button>
           </Box>
           {
-            errors.password && <span style={{
-              padding: '0 1rem',
-              fontSize: '0.7rem',
-              color: palette.error.main
-            }}>{errors.password.message}</span>
+            errors.password && <FormError>{errors.password.message}</FormError>
           }
         </FormControl>
         <FormControl component='div'>
@@ -188,11 +177,7 @@ const CreateAccountPage = () => {
             </button>
           </Box>
           {
-            errors.confirmPassword && <span style={{
-              padding: '0 1rem',
-              fontSize: '0.7rem',
-              color: palette.error.main
-            }}>{errors.confirmPassword.message}</span>
+            errors.confirmPassword && <FormError>{errors.confirmPassword.message}</FormError>
           }
         </FormControl>
         <FormControl component='div'>
@@ -209,9 +194,9 @@ const CreateAccountPage = () => {
         }}>
           <span>Already have an account with us?</span>
           <Link to='/sign-in' style={{
-            marginTop: '0.25rem',
+            margin: '0.25rem auto',
             color: palette.primary.main
-          }}>Sign up instead</Link>
+          }}>Sign in instead</Link>
         </FormControl>
       </FormWidget>
     </MainContainer>

@@ -11,11 +11,18 @@ export const authApiSlice = apiSlice.injectEndpoints({
     }),
     signOut: builder.mutation({
       query: () => ({
-        url: `/api/auth/sign-out`,
+        url: '/api/auth/sign-out',
         method: 'POST',
       }),
     }),
+    signIn: builder.mutation({
+      query: (data) => ({
+        url: '/api/auth/sign-in',
+        method: 'POST',
+        body: data
+      })
+    })
   })
 })
 
-export const { useCreateAccountMutation, useSignOutMutation } = authApiSlice
+export const { useCreateAccountMutation, useSignOutMutation, useSignInMutation } = authApiSlice

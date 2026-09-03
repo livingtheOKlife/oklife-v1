@@ -15,7 +15,7 @@ function App() {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <div id="App">
+      <div id='App'>
         <h1>livingtheOKlife</h1>
         <HeaderContainer />
         <Outlet />

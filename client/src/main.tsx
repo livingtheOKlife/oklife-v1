@@ -9,6 +9,7 @@ import App from './App.tsx'
 import HomePage from './pages/HomePage.tsx'
 import PageNotFoundPage from './pages/PageNotFoundPage.tsx'
 import CreateAccountPage from './pages/CreateAccountPage.tsx'
+import SignInPage from './pages/SignInPage.tsx'
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -17,6 +18,7 @@ const router = createBrowserRouter(
       <Route path='/page-not-found' element={<PageNotFoundPage />} />
       <Route path='/*' element={<Navigate to='/page-not-found' replace />} />
       <Route path='/create-account' element={<CreateAccountPage />} />
+      <Route path='/sign-in' element={<SignInPage />} />
     </Route>
   )
 )
