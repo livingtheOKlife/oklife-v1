@@ -21,7 +21,7 @@ const CreateAccountPage = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   useEffect(() => {
-    if (userInfo) {
+    if (userInfo?.isEmailVerified) {
       navigate('/')
     }
   }, [navigate, userInfo])

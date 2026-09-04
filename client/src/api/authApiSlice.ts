@@ -21,8 +21,28 @@ export const authApiSlice = apiSlice.injectEndpoints({
         method: 'POST',
         body: data
       })
+    }),
+    verifyEmail: builder.mutation({
+      query: (data) => ({
+        url: '/api/auth/verify-email',
+        method: 'POST',
+        body: data
+      })
+    }),
+    resendVerificationEmail: builder.mutation({
+      query: (data) => ({
+        url: '/api/auth/resend-verification-email',
+        method: 'POST',
+        body: data
+      })
     })
   })
 })
 
-export const { useCreateAccountMutation, useSignOutMutation, useSignInMutation } = authApiSlice
+export const {
+  useCreateAccountMutation,
+  useResendVerificationEmailMutation,
+  useSignInMutation,
+  useSignOutMutation,
+  useVerifyEmailMutation
+} = authApiSlice
