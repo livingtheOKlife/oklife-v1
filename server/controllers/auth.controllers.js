@@ -2,6 +2,10 @@ import { transport } from '../middleware/email.middleware.js'
 import User from '../models/user.model.js'
 import generateToken from '../utils/generateToken.util.js'
 import { VERIFY_EMAIL_TEMPLATE } from '../utils/templates/verifyEmail.template.js'
+import { FORGOT_PASSWORD_TEMPLATE } from '../utils/templates/forgotPassword.template.js'
+import crypto from 'crypto'
+
+const CLIENT_URL = process.env.CLIENT_URL
 
 export const createAccount = async (req, res) => {
   const { username, email, password } = req.body
@@ -178,6 +182,91 @@ export const resendVerificationEmail = async (req, res) => {
       res.status(200).json({
         success: true,
         message: 'Verification token sent successfully',
+        user: {
+          ...user._doc,
+          password: undefined,
+        },
+      })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
+
+export const forgotPassword = async (req, res) => {
+  const { email } = req.body
+  try {
+    const user = await User.findOne({ email })
+    if (!user) {
+      res.status(400)
+      throw new Error('User not found')
+    } else {
+      const resetToken = crypto.randomBytes(20).toString('hex')
+      const resetExpiry = Date.now() + 1 * 60 * 60 * 1000
+      user.resetToken = resetToken
+      user.resetExpiry = resetExpiry
+      await user.save()
+      transport
+        .sendMail({
+          from: {
+            address: 'accounts@oklife.com',
+            name: 'OKlife',
+          },
+          to: email,
+          subject: 'Reset your password',
+          html: FORGOT_PASSWORD_TEMPLATE.replace(
+            '{resetURL}',
+            `${CLIENT_URL}/reset-password/${resetToken}`,
+          ),
+          category: 'Password Reset',
+        })
+        .then(console.log, console.error)
+      res.status(200).json({
+        success: true,
+        message: 'A password reset link has been sent to your email',
+      })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
+
+export const resetPassword = async (req, res) => {
+  const { token } = req.params
+  const { password } = req.body
+  try {
+    const user = await User.findOne({ resetToken: token })
+    if (!user) {
+      res.status(400)
+      throw new Error('Invalid account credentials')
+    } else if (user.resetToken !== token) {
+      res.status(400)
+      throw new Error('Invalid or expired reset token')
+    } else if (!user.resetExpiry || user.resetExpiry < Date.now()) {
+      res.status(400)
+      throw new Error('Reset token has expired')
+    } else {
+      user.password = password
+      user.resetToken = undefined
+      user.resetExpiry = undefined
+      await user.save()
+      generateToken(res, user._id)
+      transport.sendMail({
+        from: {
+          address: 'accounts@oklife.com',
+          name: 'OKlife',
+        },
+        to: user.email,
+        subject: 'Password reset successful',
+        html: `
+          <span>Your password was reset successfully</span>
+        `,
+      })
+      res.status(200).json({
+        success: true,
+        message: 'Password reset successful',
         user: {
           ...user._doc,
           password: undefined,

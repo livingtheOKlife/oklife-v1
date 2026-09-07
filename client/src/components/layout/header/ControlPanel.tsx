@@ -22,7 +22,14 @@ const ControlPanel = () => {
         <MdSearch fontSize='1.4rem' />
       </li>
       {
-        !userInfo && <li onClick={() => navigate('/sign-in')} style={{
+        !userInfo ? <li onClick={() => navigate('/sign-in')} style={{
+            display: 'flex',
+            padding: '4px',
+            cursor: 'pointer'
+          }}>
+            <MdPerson fontSize='1.4rem' />
+          </li>
+        : <li onClick={() => navigate('/profile')} style={{
             display: 'flex',
             padding: '4px',
             cursor: 'pointer'

@@ -124,6 +124,12 @@ const SignInPage = () => {
           }
         </FormControl>
         <FormControl component='div'>
+          <Link to='/forgot-password' style={{
+            margin: '0.25rem auto',
+            color: palette.primary.main
+          }}>Forgot password</Link>
+        </FormControl>
+        <FormControl component='div'>
           {
             isLoading ? <Spinner />
             : <FormButton>

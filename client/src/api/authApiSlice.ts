@@ -35,13 +35,29 @@ export const authApiSlice = apiSlice.injectEndpoints({
         method: 'POST',
         body: data
       })
+    }),
+    forgotPassword: builder.mutation({
+      query: (data) => ({
+        url: '/api/auth/forgot-password',
+        method: 'POST',
+        body: data
+      })
+    }),
+    resetPassword: builder.mutation({
+      query: (data) => ({
+        url: `/api/auth/reset-password/${data.token}`,
+        method: 'POST',
+        body: data
+      })
     })
   })
 })
 
 export const {
   useCreateAccountMutation,
+  useForgotPasswordMutation,
   useResendVerificationEmailMutation,
+  useResetPasswordMutation,
   useSignInMutation,
   useSignOutMutation,
   useVerifyEmailMutation

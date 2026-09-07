@@ -1,7 +1,9 @@
 import express from 'express'
 import {
   createAccount,
+  forgotPassword,
   resendVerificationEmail,
+  resetPassword,
   signIn,
   signOut,
   verifyEmail,
@@ -14,5 +16,7 @@ router.post('/sign-out', signOut)
 router.post('/sign-in', signIn)
 router.post('/verify-email', verifyEmail)
 router.post('/resend-verification-email', resendVerificationEmail)
+router.post('/forgot-password', forgotPassword)
+router.post('/reset-password/:token', resetPassword)
 
 export default router

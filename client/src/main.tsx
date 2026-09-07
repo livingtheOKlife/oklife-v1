@@ -11,6 +11,8 @@ import PageNotFoundPage from './pages/PageNotFoundPage.tsx'
 import CreateAccountPage from './pages/CreateAccountPage.tsx'
 import SignInPage from './pages/SignInPage.tsx'
 import VerifyEmailPage from './pages/VerifyEmailPage.tsx'
+import ForgotPasswordPage from './pages/ForgotPasswordPage.tsx'
+import ResetPasswordPage from './pages/ResetPasswordPage.tsx'
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -21,6 +23,8 @@ const router = createBrowserRouter(
       <Route path='/create-account' element={<CreateAccountPage />} />
       <Route path='/sign-in' element={<SignInPage />} />
       <Route path='/verify-email' element={<VerifyEmailPage />} />
+      <Route path='/forgot-password' element={<ForgotPasswordPage />} />
+      <Route path='/reset-password/:token' element={<ResetPasswordPage />} />
     </Route>
   )
 )
