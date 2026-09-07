@@ -278,3 +278,40 @@ export const resetPassword = async (req, res) => {
     throw new Error(error)
   }
 }
+
+export const updatePassword = async (req, res) => {
+  const { email, currentPassword, newPassword } = req.body
+  try {
+    const user = await User.findOne({ email })
+    if (user && (await user.matchPassword(currentPassword))) {
+      user.password = newPassword
+      user.save()
+      generateToken(res, user._id)
+      transport.sendMail({
+        from: {
+          address: 'accounts@oklife.com',
+          name: 'OKlife',
+        },
+        to: user.email,
+        subject: 'Your password has been changed',
+        html: `
+          <span>Your password has been changed</span>
+        `,
+      })
+      res.status(200).json({
+        success: true,
+        message: 'Password update successful',
+        user: {
+          ...user._doc,
+          password: undefined,
+        },
+      })
+    } else {
+      res.status(401)
+      throw new Error('Incorrect password, please try again...')
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}

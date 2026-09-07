@@ -49,6 +49,13 @@ export const authApiSlice = apiSlice.injectEndpoints({
         method: 'POST',
         body: data
       })
+    }),
+    updatePassword: builder.mutation({
+      query: (data) => ({
+        url: '/api/auth/update-password',
+        method: 'POST',
+        body: data
+      })
     })
   })
 })
@@ -60,5 +67,6 @@ export const {
   useResetPasswordMutation,
   useSignInMutation,
   useSignOutMutation,
+  useUpdatePasswordMutation,
   useVerifyEmailMutation
 } = authApiSlice
