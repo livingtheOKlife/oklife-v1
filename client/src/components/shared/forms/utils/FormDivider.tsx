@@ -1,6 +1,14 @@
 import { Box, useTheme } from '@mui/material'
 import { FormControl } from './FormControl'
-
+/**
+ * Renders a horizontal form divider with an "or" label.
+ *
+ * The divider consists of two horizontal lines separated by an "or" label.
+ * The line color is derived from the current Material UI theme.
+ *
+ * @returns {JSX.Element} A themed horizontal divider displaying an "or"
+ * label between two lines.
+ */
 const FormDivider = () => {
   const { palette } = useTheme()
   return (

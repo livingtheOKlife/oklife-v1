@@ -8,7 +8,22 @@ import IconButton from '../shared/buttons/IconButton'
 import MenuIdentity from './menu/MenuIdentity'
 import MainNav from './menu/MainNav'
 import SignOutButton from './menu/SignOutButton'
-
+/**
+ * Renders the application's full-screen navigation menu.
+ *
+ * The menu is displayed when the global menu state is active and provides
+ * navigation controls through {@link MainNav}. Authenticated users are
+ * additionally shown their menu identity and a sign-out control.
+ *
+ * The menu can be dismissed using the close button, which deactivates the
+ * menu through the application context.
+ *
+ * @returns {JSX.Element | false} The navigation menu when active, or `false`
+ * when the menu is inactive.
+ *
+ * @example
+ * <MenuContainer />
+ */
 const MenuContainer = () => {
   const { userInfo } = useSelector((state:AuthStateType) => state.auth)
   const { state, setMenuInactive } = useAppContext()

@@ -8,7 +8,27 @@ import UploadProfilePicture from './modal/UploadProfilePicture'
 import UploadBannerPicture from './modal/UploadBannerPicture'
 import ViewBannerPicture from './modal/ViewBannerPicture'
 import ViewProfilePicture from './modal/ViewProfilePicture'
-
+/**
+ * Renders the application's modal overlay and its active modal content.
+ *
+ * The modal is displayed when an active modal payload exists in the
+ * application context. The modal type determines which modal content
+ * component is rendered:
+ *
+ * - `upload-profile-picture` renders {@link UploadProfilePicture}.
+ * - `view-profile-picture` renders {@link ViewProfilePicture}.
+ * - `upload-banner-picture` renders {@link UploadBannerPicture}.
+ * - `view-banner-picture` renders {@link ViewBannerPicture}.
+ *
+ * The modal can be dismissed using the close button, which clears the
+ * active modal from the application context.
+ *
+ * @returns {JSX.Element | false} The modal overlay when a modal is active,
+ * or `false` when no modal is currently active.
+ *
+ * @example
+ * <ModalContainer />
+ */
 const ModalContainer = () => {
   const { state, setModalInactive } = useAppContext()
   const { palette } = useTheme()

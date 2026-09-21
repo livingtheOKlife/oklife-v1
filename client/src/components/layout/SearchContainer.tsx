@@ -6,11 +6,36 @@ import { useAppContext } from '../../hooks/useAppContext'
 import { FlexCenter } from '../utils/FlexCenter'
 import InputButton from '../shared/buttons/InputButton'
 import IconButton from '../shared/buttons/IconButton'
-
+/**
+ * Represents the values submitted by the search form.
+ *
+ * @property {string} query - Username search query entered by the user.
+ */
 type SearchFormValues = {
   query: string
 }
-
+/**
+ * Renders the application's user search interface.
+ *
+ * The search container is displayed only while the search state is active.
+ * It provides a controlled search form with validation for username
+ * queries and navigates to the search results page after a valid
+ * submission.
+ *
+ * Leading and trailing whitespace is removed from the submitted query
+ * before navigation. The search interface can also be dismissed without
+ * submitting by using the close button.
+ *
+ * Search input validation requires a username between 2 and 16 characters
+ * that contains at least one letter and otherwise consists of letters,
+ * numbers, underscores, periods, or hyphens.
+ *
+ * @returns {JSX.Element | false} The search interface when search mode is
+ * active, or `false` when search mode is inactive.
+ *
+ * @example
+ * <SearchContainer />
+ */
 const SearchContainer = () => {
   const { state, setSearchInactive } = useAppContext()
   const { register, handleSubmit } = useForm<SearchFormValues>({
@@ -21,6 +46,17 @@ const SearchContainer = () => {
   })
   const { palette } = useTheme()
   const navigate = useNavigate()
+/**
+ * Handles submission of the user search form.
+ *
+ * Trims whitespace from the submitted query, deactivates the search
+ * interface, and navigates to the search results route while passing
+ * the sanitized query through React Router location state.
+ *
+ * @param {SearchFormValues} data - Validated search form values.
+ * @returns {Promise<void>} A promise that resolves after the search
+ * navigation has been initiated.
+ */
   const onSubmit = async ({ query }: SearchFormValues) => {
     const trimmedQuery = query.trim()
     setSearchInactive()

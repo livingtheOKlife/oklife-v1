@@ -12,7 +12,31 @@ import CurrentPasswordInput from './inputs/CurrentPasswordInput'
 import NewPasswordInput from './inputs/NewPasswordInput'
 import ConfirmNewPassword from './inputs/ConfirmNewPassword'
 import FormButton from '../../../components/shared/forms/utils/FormButton'
-
+/**
+ * Renders the update-password form used to change the authenticated user's
+ * account password.
+ *
+ * The form requires the user's current password, a new password, and
+ * confirmation of the new password. The authenticated user's email address
+ * is obtained from the Redux authentication state and submitted with the
+ * password update request.
+ *
+ * The new password and confirmation password are validated before the
+ * update-password API request is made.
+ *
+ * On successful password update, the returned authentication credentials
+ * are stored in the Redux authentication state, a success alert is
+ * displayed, and the user is redirected to the home page.
+ *
+ * If the passwords do not match, an error alert is displayed and the
+ * password update request is not submitted.
+ *
+ * If the API request fails, the API-provided error message is displayed
+ * through the application's alert system.
+ *
+ * @returns {JSX.Element} The update-password form containing current
+ * password, new password, password confirmation, and submission controls.
+ */
 const UpdatePasswordForm = () => {
   const { userInfo } = useSelector((state:AuthStateType) => state.auth)
   const { setAlertActive } = useAppContext()
@@ -32,6 +56,27 @@ const UpdatePasswordForm = () => {
   })
   const navigate = useNavigate()
   const dispatch = useDispatch()
+/**
+ * Handles submission of the update-password form.
+ *
+ * Validates that the new password and confirmation password match before
+ * submitting the password update request. The authenticated user's email,
+ * current password, and new password are sent to the API.
+ *
+ * On successful submission, the returned authentication credentials are
+ * stored in Redux, a success alert is displayed, and the user is redirected
+ * to the home page.
+ *
+ * If the passwords do not match, an error alert is displayed and the API
+ * request is skipped.
+ *
+ * If the API request fails, the API-provided error message is displayed
+ * through the application's alert system.
+ *
+ * @async
+ * @returns {Promise<void>} Resolves after the password-update operation has
+ * completed or its error has been handled.
+ */
   const onSubmit = async () => {
     if (getValues('newPassword') !== getValues('confirmNewPassword')) {
       setAlertActive('Passwords do not match', 'error')

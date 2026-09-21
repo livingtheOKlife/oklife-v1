@@ -1,9 +1,37 @@
 import { Box, useTheme } from '@mui/material'
-
+/**
+ * Props accepted by the {@link AlertTimerBar} component.
+ *
+ * @property {string} type - Alert type used to determine the timer bar's
+ * colour. The value `'error'` uses the theme's error colour; all other
+ * values use the theme's success colour.
+ */
 type Props = {
   type: string
 }
-
+/**
+ * Renders a visual countdown bar for an active alert.
+ *
+ * The timer bar is positioned along the bottom of its containing alert and
+ * uses a CSS animation to progressively drain its width over three seconds.
+ * The animation is delayed by 320 milliseconds to align with the alert's
+ * display and entrance animation.
+ *
+ * The bar's colour is determined by the supplied alert type and uses the
+ * corresponding colour from the active Material UI theme.
+ *
+ * @param {Props} props - Component props.
+ * @param {string} props.type - Alert type used to determine the timer bar
+ * colour.
+ *
+ * @returns {JSX.Element} A timer bar indicating the remaining alert duration.
+ *
+ * @example
+ * <AlertTimerBar type="success" />
+ *
+ * @example
+ * <AlertTimerBar type="error" />
+ */
 function AlertTimerBar(props: Props) {
   const { palette } = useTheme()
   return (

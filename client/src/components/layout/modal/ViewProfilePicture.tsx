@@ -3,7 +3,24 @@ import { useGetUserQuery } from '../../../api/userApiSlice'
 import { FlexCenter } from '../../utils/FlexCenter'
 import { FlexColumn } from '../../utils/FlexColumn'
 import Spinner from '../../shared/Spinner'
-
+/**
+ * Displays the profile picture belonging to the user identified by the
+ * current route parameter.
+ *
+ * The component retrieves the user's profile data through the
+ * {@link useGetUserQuery} RTK Query hook and renders the profile picture
+ * once the request has completed successfully.
+ *
+ * While the user data is being fetched, a loading spinner is displayed.
+ * If the request fails, an error message is displayed instead of the
+ * profile picture.
+ *
+ * @returns {JSX.Element} A loading state, error state, or the user's
+ * profile picture.
+ *
+ * @example
+ * <ViewProfilePicture />
+ */
 const ViewProfilePicture = () => {
   const { userId } = useParams()
   const {

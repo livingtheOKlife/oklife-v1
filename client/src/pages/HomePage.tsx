@@ -2,7 +2,15 @@ import { Box, useTheme } from '@mui/material'
 import { Link } from 'react-router-dom'
 import MainContainer from '../components/layout/MainContainer'
 import OKlife from '../components/shared/OKlife'
-
+/**
+ * Renders the application's home page.
+ *
+ * The page displays the application branding along with navigation options
+ * for users to sign in or create a new account.
+ *
+ * @returns {JSX.Element} The home page containing the application branding
+ * and authentication navigation links.
+ */
 const HomePage = () => {
   const { palette } = useTheme()
   return (

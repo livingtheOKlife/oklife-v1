@@ -7,7 +7,19 @@ import FormWidget from '../../../components/shared/forms/utils/FormWidget'
 import { FormControl } from '../../../components/shared/forms/utils/FormControl'
 import EmailInput from './inputs/EmailInput'
 import FormButton from '../../../components/shared/forms/utils/FormButton'
-
+/**
+ * Renders the forgot-password form used to request a password-reset email.
+ *
+ * The form allows the user to submit their email address. On successful
+ * submission, a success alert is displayed and the user is redirected to
+ * the home page.
+ *
+ * If the password-reset request fails, the API-provided error message is
+ * displayed through the application's alert system.
+ *
+ * @returns {JSX.Element} The forgot-password form containing an email input
+ * and a button for requesting password-reset assistance.
+ */
 const ForgotPasswordForm = () => {
   const navigate = useNavigate()
   const { setAlertActive } = useAppContext()
@@ -23,6 +35,20 @@ const ForgotPasswordForm = () => {
     },
     mode: 'all'
   })
+/**
+ * Handles submission of the forgot-password form.
+ *
+ * Sends the submitted email address to the password-reset API endpoint.
+ * On success, displays a confirmation alert and redirects the user to
+ * the home page.
+ *
+ * If the request fails, the API error message is displayed through the
+ * application's alert system.
+ *
+ * @async
+ * @returns {Promise<void>} Resolves after the password-reset request has
+ * completed and the result has been handled.
+ */
   const onSubmit = async () => {
     try {
       await forgotPassword({ email: getValues('email') }).unwrap()

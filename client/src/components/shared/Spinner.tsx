@@ -1,10 +1,31 @@
 import { Box, useTheme } from '@mui/material'
 import { FlexCenter } from '../utils/FlexCenter'
-
+/**
+ * Props for the {@link Spinner} component.
+ *
+ * @property {string} [type] - Determines the spinner's semantic color.
+ * Uses the theme's error color when set to `"alert"`, the success color
+ * when set to `"confirm"`, and the primary color by default.
+ */
 type Props = {
   type?: string
 }
-
+/**
+ * Renders an animated circular loading spinner.
+ *
+ * The spinner uses the application's MUI theme colors and changes its
+ * appearance based on the supplied `type` prop. The animation is created
+ * using a conic gradient and CSS rotation, with an inner foreground element
+ * creating the circular spinner effect.
+ *
+ * @param {Props} props - Component properties.
+ * @param {string} [props.type] - Determines the spinner color:
+ * `"alert"` uses the theme's error color, `"confirm"` uses the theme's
+ * success color, and any other value or an omitted value uses the
+ * theme's primary color.
+ *
+ * @returns {JSX.Element} An animated circular loading spinner.
+ */
 function Spinner (props: Props) {
   const { palette } = useTheme()
   return (

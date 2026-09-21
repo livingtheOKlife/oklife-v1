@@ -11,7 +11,26 @@ import { FormControl } from '../../../components/shared/forms/utils/FormControl'
 import EmailInput from './inputs/EmailInput'
 import PasswordInput from './inputs/PasswordInput'
 import FormButton from '../../../components/shared/forms/utils/FormButton'
-
+/**
+ * Renders the sign-in form used to authenticate an existing user.
+ *
+ * The form collects the user's email address and password and submits them
+ * through the authentication API.
+ *
+ * On successful authentication, the returned user credentials are stored in
+ * the Redux authentication state, a success alert is displayed, and the user
+ * is redirected to the home page.
+ *
+ * If authentication fails, an error alert is displayed using the API-provided
+ * error message.
+ *
+ * The form also provides navigation to the password recovery and account
+ * creation pages.
+ *
+ * @returns {JSX.Element} The sign-in form containing email and password inputs,
+ * a password recovery link, a submit button, and a link to the account
+ * creation page.
+ */
 const SignInForm = () => {
   const { setAlertActive } = useAppContext()
   const [ signIn, { isLoading } ] = useSignInMutation()
@@ -30,6 +49,19 @@ const SignInForm = () => {
   })
   const navigate = useNavigate()
   const dispatch = useDispatch()
+/**
+ * Submits the user's sign-in credentials for authentication.
+ *
+ * The credentials are sent to the authentication API. On successful
+ * authentication, the returned credentials are stored in Redux, a welcome
+ * alert is displayed, and the user is redirected to the home page.
+ *
+ * If authentication fails, an error alert is displayed using the API-provided
+ * error message.
+ *
+ * @returns {Promise<void>} A promise that resolves when the authentication
+ * request and resulting state updates have completed.
+ */
   const onSubmit = async () => {
     try {
       const res = await signIn({

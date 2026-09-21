@@ -3,7 +3,25 @@ import { MdErrorOutline, MdCheckCircleOutline, MdClose } from 'react-icons/md'
 import { useAppContext } from '../../hooks/useAppContext'
 import IconButton from '../shared/buttons/IconButton'
 import AlertTimerBar from './alert/AlertTimerBar'
-
+/**
+ * Renders the application's global alert notification.
+ *
+ * The alert is displayed only when an active alert exists in the application
+ * context. Its appearance and icon are determined by the alert type, with
+ * separate visual treatments for error and success alerts.
+ *
+ * The alert automatically animates out over 3.64 seconds and can also be
+ * dismissed immediately by the user using the close button.
+ *
+ * The component also renders {@link AlertTimerBar} to visually indicate the
+ * alert's remaining display duration.
+ *
+ * @returns {JSX.Element | false} The alert container when an alert is active,
+ * or `false` when no alert is currently available.
+ *
+ * @example
+ * <AlertContainer />
+ */
 const AlertContainer = () => {
   const {
     state,

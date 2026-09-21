@@ -5,12 +5,44 @@ import { useUploadProfilePictureMutation } from '../../../api/userApiSlice'
 import { useAppContext } from '../../../hooks/useAppContext'
 import { FlexColumn } from '../../utils/FlexColumn'
 import Button from '../../shared/buttons/Button'
-
+/**
+ * Renders a form for uploading a new profile picture for the current user.
+ *
+ * The component obtains the target user ID from the route parameters and
+ * uses the {@link useUploadProfilePictureMutation} RTK Query mutation to
+ * upload the selected image as `FormData`.
+ *
+ * If no image is selected, an error alert is displayed and the upload is
+ * not attempted. After a successful upload, a success alert is displayed
+ * and the active modal is closed. Upload failures are reported through
+ * the application's global alert system.
+ *
+ * @returns {JSX.Element} A profile picture upload form.
+ *
+ * @example
+ * <UploadProfilePicture />
+ */
 const UploadProfilePicture = () => {
   const { userId } = useParams()
   const { setAlertActive, setModalInactive } = useAppContext()
   const [ uploadProfilePicture ] = useUploadProfilePictureMutation()
   const { register, handleSubmit } = useForm()
+/**
+ * Handles submission of the profile picture upload form.
+ *
+ * Extracts the first selected file, validates that a file was provided,
+ * creates a `FormData` payload, and submits it to the profile picture
+ * upload endpoint.
+ *
+ * On success, the user is notified and the modal is closed. If the upload
+ * fails, the returned error message is displayed through the global alert
+ * system.
+ *
+ * @param {Record<string, FileList>} data - Form data containing the
+ * selected profile picture.
+ * @returns {Promise<void>} A promise that resolves after the upload flow
+ * has completed.
+ */
   const onSubmit = async (data) => {
     try {
       const file = data.profilePicture?.[0]

@@ -5,22 +5,57 @@ import { MdLandscape } from 'react-icons/md'
 import { useAppContext } from '../../../hooks/useAppContext'
 import type { AuthStateType } from '../../../store'
 import { FlexCenter } from '../../utils/FlexCenter'
-
+/**
+ * User data required to render the profile banner.
+ *
+ * @property {string} _id - Unique identifier of the user.
+ * @property {string} bannerPicture - URL of the user's banner image.
+ */
 type User = {
   _id: string
   bannerPicture: string
 }
-
+/**
+ * Props accepted by the {@link ProfileBanner} component.
+ *
+ * @property {User} user - User whose banner picture is displayed.
+ */
 type Props = {
   user: User
 }
-
+/**
+ * Renders a user's profile banner image.
+ *
+ * If the user does not have a banner picture, a landscape placeholder icon
+ * is displayed instead. The banner uses the application's theme and
+ * preferred color scheme to determine its placeholder appearance.
+ *
+ * Clicking the banner redirects unauthenticated users to the sign-in page.
+ * For the authenticated user's own profile, clicking the banner opens the
+ * upload-banner-picture modal. When viewing another user's profile,
+ * clicking the banner opens the view-banner-picture modal.
+ *
+ * @param {Props} props - Component properties containing the user whose
+ * profile banner should be displayed.
+ *
+ * @returns {JSX.Element} The user's profile banner with either the banner
+ * image or a placeholder icon.
+ */
 const ProfileBanner = (props: Props) => {
   const { userInfo } = useSelector((state:AuthStateType) => state.auth)
   const { setModalActive } = useAppContext()
   const { palette } = useTheme()
   const darkMode = useMediaQuery('(prefers-color-scheme: dark)')
   const navigate = useNavigate()
+/**
+ * Handles clicks on the profile banner.
+ *
+ * Unauthenticated users are redirected to the sign-in page. If the banner
+ * belongs to the authenticated user, the upload-banner-picture modal is
+ * opened. Otherwise, the view-banner-picture modal is opened.
+ *
+ * @returns {void} Does not return a value.
+ */
   const onClick = () => {
     if (!userInfo) {
       navigate('/sign-in')
