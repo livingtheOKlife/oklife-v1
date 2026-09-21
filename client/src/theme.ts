@@ -83,14 +83,14 @@ export const lightModeTheme = {
     primary: {
       ...tokens.primary,
       main: tokens.primary[400],
-      light: tokens.primary[500],
-      dark: tokens.primary[300]
+      light: tokens.primary[600],
+      dark: tokens.primary[200]
     },
     secondary: {
       ...tokens.secondary,
       main: tokens.secondary[400],
-      light: tokens.secondary[500],
-      dark: tokens.secondary[300]
+      light: tokens.secondary[600],
+      dark: tokens.secondary[200]
     },
     wheel: {
       blue: {
@@ -173,14 +173,14 @@ export const darkModeTheme = {
     primary: {
       ...tokens.secondary,
       main: tokens.secondary[400],
-      light: tokens.secondary[500],
-      dark: tokens.secondary[300]
+      light: tokens.secondary[600],
+      dark: tokens.secondary[100]
     },
     secondary: {
       ...tokens.primary,
       main: tokens.primary[400],
       light: tokens.primary[500],
-      dark: tokens.primary[300]
+      dark: tokens.primary[100]
     },
     wheel: {
       blue: {

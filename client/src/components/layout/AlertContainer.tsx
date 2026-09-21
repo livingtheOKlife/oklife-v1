@@ -1,6 +1,7 @@
 import { Box, useTheme } from '@mui/material'
-import { useAppContext } from '../../hooks/useAppContext'
 import { MdErrorOutline, MdCheckCircleOutline, MdClose } from 'react-icons/md'
+import { useAppContext } from '../../hooks/useAppContext'
+import IconButton from '../shared/buttons/IconButton'
 import AlertTimerBar from './alert/AlertTimerBar'
 
 const AlertContainer = () => {
@@ -42,12 +43,9 @@ const AlertContainer = () => {
       <span  style={{
         fontSize: '10px'
       }}>{state.alert.message}</span>
-      <button  style={{
-        display: 'flex',
-        padding: '0.5rem'
-      }} onClick={() => setAlertInactive()}>
-        <MdClose style={{ fontSize: '14px', color: palette.text.primary }} />
-      </button>
+      <IconButton onClick={() => setAlertInactive()}>
+        <MdClose />
+      </IconButton>
       <AlertTimerBar type={state.alert.type === 'error' ? 'error' : 'success'} />
     </Box>
 }

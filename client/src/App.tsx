@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
-import { Outlet } from 'react-router-dom'
 import { CssBaseline, ThemeProvider, useMediaQuery } from '@mui/material'
 import { createTheme } from '@mui/material/styles'
+import { Outlet } from 'react-router-dom'
 import { darkModeTheme, lightModeTheme } from './theme'
 import HeaderContainer from './components/layout/HeaderContainer'
 import SearchContainer from './components/layout/SearchContainer'

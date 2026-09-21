@@ -14,6 +14,9 @@ import VerifyEmailPage from './pages/VerifyEmailPage.tsx'
 import ForgotPasswordPage from './pages/ForgotPasswordPage.tsx'
 import ResetPasswordPage from './pages/ResetPasswordPage.tsx'
 import UpdatePasswordPage from './pages/UpdatePasswordPage.tsx'
+import ProfilePage from './pages/ProfilePage.tsx'
+import AccountSettingsPage from './pages/AccountSettingsPage.tsx'
+import SearchResultsPage from './pages/SearchResultsPage.tsx'
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -27,6 +30,9 @@ const router = createBrowserRouter(
       <Route path='/forgot-password' element={<ForgotPasswordPage />} />
       <Route path='/reset-password/:token' element={<ResetPasswordPage />} />
       <Route path='/update-password/' element={<UpdatePasswordPage />} />
+      <Route path='/profile/:userId' element={<ProfilePage />} />
+      <Route path='/account-settings/:userId' element={<AccountSettingsPage />} />
+      <Route path='/search-results' element={<SearchResultsPage />} />
     </Route>
   )
 )

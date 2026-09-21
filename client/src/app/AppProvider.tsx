@@ -9,7 +9,7 @@ type Props = {
 export const AppProvider = ({ children }:Props) => {
   const initialState = {
     search: false,
-    modal: false,
+    modal: null,
     menu: false,
     alert: null,
   }
@@ -26,10 +26,13 @@ export const AppProvider = ({ children }:Props) => {
       payload: null
     })
   }
-  const setModalActive = () => {
+  const setModalActive = (message:string, type:string) => {
     dispatch({
       type: 'SET_MODAL_ACTIVE',
-      payload: null
+      payload: {
+        message,
+        type
+      }
     })
   }
   const setModalInactive = () => {

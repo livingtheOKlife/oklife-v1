@@ -5,7 +5,7 @@ type PayloadType = {
 
 type StateType = {
   search: boolean,
-  modal: boolean,
+  modal: PayloadType,
   menu: boolean,
   alert: PayloadType
 }
@@ -30,12 +30,12 @@ const AppReducer = (state: StateType, action: ActionType) => {
     case 'SET_MODAL_ACTIVE':
       return {
         ...state,
-        modal: true,
+        modal: action.payload,
       }
     case 'SET_MODAL_INACTIVE':
       return {
         ...state,
-        modal: false,
+        modal: null,
       }
     case 'SET_MENU_ACTIVE':
       return {

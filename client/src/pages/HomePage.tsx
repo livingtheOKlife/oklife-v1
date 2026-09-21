@@ -1,7 +1,7 @@
 import { Box, useTheme } from '@mui/material'
+import { Link } from 'react-router-dom'
 import MainContainer from '../components/layout/MainContainer'
 import OKlife from '../components/shared/OKlife'
-import { Link } from 'react-router-dom'
 
 const HomePage = () => {
   const { palette } = useTheme()

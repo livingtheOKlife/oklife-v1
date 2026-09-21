@@ -18,15 +18,49 @@ const userSchema = mongoose.Schema(
       trim: true,
       lowercase: true,
     },
+    isEmailVerified: {
+      type: Boolean,
+      default: false,
+    },
     password: {
       type: String,
       required: true,
       min: 6,
       max: 50,
     },
-    isEmailVerified: {
-      type: Boolean,
-      default: false,
+    firstName: {
+      type: String,
+      trim: true,
+    },
+    surname: {
+      type: String,
+      trim: true,
+    },
+    followers: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+      },
+    ],
+    following: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+      },
+    ],
+    blockedList: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+      },
+    ],
+    profilePicture: {
+      type: String,
+      default: '',
+    },
+    bannerPicture: {
+      type: String,
+      default: '',
     },
     verificationToken: String,
     verificationExpiry: Date,

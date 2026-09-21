@@ -7,7 +7,7 @@ type PayloadType = {
 
 type AppType = {
   search: boolean
-  modal: boolean
+  modal: PayloadType
   menu: boolean
   alert: PayloadType
 }
@@ -21,7 +21,7 @@ type ContextType = {
   state: AppType
   setSearchActive: () => void
   setSearchInactive: () => void
-  setModalActive: () => void
+  setModalActive: (message:string, type: string) => void
   setModalInactive: () => void
   setMenuActive: () => void
   setMenuInactive: () => void

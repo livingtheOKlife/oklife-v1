@@ -5,9 +5,8 @@ type Type = {
   component: string
 }
 
-export const FormControl = styled(Box)<Type> ({
+export const FlexCenter = styled(Box)<Type> ({
   display: 'flex',
-  flexDirection: 'column',
-  gap: '0.25rem',
-  width: '90%'
+  justifyContent: 'center',
+  alignItems: 'center'
 })

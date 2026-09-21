@@ -4,6 +4,6 @@ const baseQuery = fetchBaseQuery({ baseUrl: import.meta.env.CLIENT_URL })
 
 export const apiSlice = createApi({
   baseQuery,
-  tagTypes: [''],
+  tagTypes: ['User'],
   endpoints: (builder) => ({}),
 })
