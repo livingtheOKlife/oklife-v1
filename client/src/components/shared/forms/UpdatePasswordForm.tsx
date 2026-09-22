@@ -13,6 +13,18 @@ import NewPasswordInput from './inputs/NewPasswordInput'
 import ConfirmNewPassword from './inputs/ConfirmNewPassword'
 import FormButton from '../../../components/shared/forms/utils/FormButton'
 /**
+ * Form values managed by the update-password form.
+ *
+ * @property {string} currentPassword - User's existing account password.
+ * @property {string} newPassword - New password selected by the user.
+ * @property {string} confirmNewPassword - Confirmation of the new password.
+ */
+type FormValues = {
+  currentPassword: string
+  newPassword: string
+  confirmNewPassword: string
+}
+/**
  * Renders the update-password form used to change the authenticated user's
  * account password.
  *
@@ -44,9 +56,8 @@ const UpdatePasswordForm = () => {
   const {
     register,
     formState: { errors },
-    getValues,
     handleSubmit
-  } = useForm({
+  } = useForm<FormValues>({
     defaultValues: {
       currentPassword: '',
       newPassword: '',
@@ -77,16 +88,16 @@ const UpdatePasswordForm = () => {
  * @returns {Promise<void>} Resolves after the password-update operation has
  * completed or its error has been handled.
  */
-  const onSubmit = async () => {
-    if (getValues('newPassword') !== getValues('confirmNewPassword')) {
+  const onSubmit = async (data:FormValues) => {
+    if (data.newPassword !== data.confirmNewPassword) {
       setAlertActive('Passwords do not match', 'error')
     } else {
       try {
-        const res = await updatePassword({ email: userInfo.user.email, currentPassword: getValues('currentPassword'), newPassword: getValues('newPassword') }).unwrap()
+        const res = await updatePassword({ email: userInfo.user.email, currentPassword: data.currentPassword, newPassword: data.newPassword }).unwrap()
         dispatch(setCredentials({...res}))
         setAlertActive('Password updated', 'success')
         navigate('/')
-      } catch (error: unknown) {
+      } catch (error:unknown) {
         const err = error as {
           data: {
             message: string

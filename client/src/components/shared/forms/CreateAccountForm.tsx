@@ -14,6 +14,18 @@ import PasswordInput from './inputs/PasswordInput'
 import ConfirmPasswordInput from './inputs/ConfirmPasswordInput'
 import FormButton from '../../../components/shared/forms/utils/FormButton'
 /**
+ * Form values managed by the sign-in form.
+ *
+ * @property {string} email - Email address associated with the user's account.
+ * @property {string} password - Password used to authenticate the user.
+ */
+type FormValues = {
+  username: string
+  email: string
+  password: string
+  confirmPassword: string
+}
+/**
  * Renders the account-registration form used to create a new user account.
  *
  * The form collects a username, email address, password, and password
@@ -40,9 +52,8 @@ const CreateAccountForm = () => {
   const {
     register,
     formState: { errors },
-    getValues,
     handleSubmit
-  } = useForm({
+  } = useForm<FormValues>({
     defaultValues: {
       username: '',
       email: '',
@@ -54,37 +65,34 @@ const CreateAccountForm = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
 /**
- * Handles submission of the account-registration form.
+ * Submits the user's sign-in credentials for authentication.
  *
- * Verifies that the password and confirmation password match before
- * attempting to create the account. When validation succeeds, the handler
- * sends the username, email address, and password to the account-creation
- * API, stores the returned credentials in the Redux authentication state,
- * displays a success alert, and redirects the user to the email-verification
- * page.
+ * The credentials are sent to the authentication API. On successful
+ * authentication, the returned credentials are stored in Redux, a welcome
+ * alert is displayed, and the user is redirected to the home page.
  *
- * If the passwords do not match, account creation is skipped and an error
- * alert is displayed. API or submission errors are caught and surfaced
- * through the application's alert system.
+ * If authentication fails, an error alert is displayed using the API-provided
+ * error message.
  *
- * @returns {Promise<void>} A promise that resolves after the submission
- * process and any resulting side effects have completed.
+ * @param {FormValues} data - Form data containing the user's email and password.
+ * @returns {Promise<void>} A promise that resolves when the authentication
+ * request and resulting state updates have completed.
  */
-  const onSubmit = async () => {
+  const onSubmit = async (data:FormValues) => {
     try {
-      if(getValues('password') !== getValues('confirmPassword')) {
+      if(data.password !== data.confirmPassword) {
         setAlertActive('Passwords do not match', 'error')
       } else {
         const res = await createAccount({
-          username: getValues('username'),
-          email: getValues('email'),
-          password: getValues('password')
+          username: data.username,
+          email: data.email,
+          password: data.password
         }).unwrap()
         dispatch(setCredentials({...res}))
-        setAlertActive(`Welcome, ${getValues('username')}`, 'success')
+        setAlertActive(`Welcome, ${data.username}`, 'success')
         navigate('/verify-email')
       }
-    } catch (error: unknown) {
+    } catch (error:unknown) {
       const err = error as {
         data: {
           message: string

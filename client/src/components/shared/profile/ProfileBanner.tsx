@@ -84,7 +84,7 @@ const ProfileBanner = (props: Props) => {
           backgroundImage: `url('${props.user.bannerPicture}')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          backgroundRepeat: 'none'
+          backgroundRepeat: 'no-repeat'
         }}></Box>
       }
     </FlexCenter>

@@ -80,7 +80,7 @@ const VerifyEmailForm = () => {
  * @returns {Promise<void>} A promise that resolves when the verification request
  * and resulting state updates have completed.
  */
-  const onSubmit = async (data: FormValues) => {
+  const onSubmit = async (data:FormValues) => {
     try {
       const res = await verifyEmail({
         email: userInfo.user.email,
@@ -89,7 +89,7 @@ const VerifyEmailForm = () => {
       dispatch(setCredentials(res))
       setAlertActive('Email verified successfully', 'success')
       navigate('/')
-    } catch (error: unknown) {
+    } catch (error:unknown) {
       const err = error as {
         data?: {
           message?: string

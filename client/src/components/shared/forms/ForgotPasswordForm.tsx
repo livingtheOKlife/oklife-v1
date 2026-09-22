@@ -8,6 +8,14 @@ import { FormControl } from '../../../components/shared/forms/utils/FormControl'
 import EmailInput from './inputs/EmailInput'
 import FormButton from '../../../components/shared/forms/utils/FormButton'
 /**
+ * Form values managed by the forgot-password form.
+ *
+ * @property {string} email - Email address associated with the user's account.
+ */
+type FormValues = {
+  email: string
+}
+/**
  * Renders the forgot-password form used to request a password-reset email.
  *
  * The form allows the user to submit their email address. On successful
@@ -27,9 +35,8 @@ const ForgotPasswordForm = () => {
   const {
     register,
     formState: { errors },
-    getValues,
     handleSubmit
-  } = useForm({
+  } = useForm<FormValues>({
     defaultValues: {
       email: ''
     },
@@ -49,12 +56,12 @@ const ForgotPasswordForm = () => {
  * @returns {Promise<void>} Resolves after the password-reset request has
  * completed and the result has been handled.
  */
-  const onSubmit = async () => {
+  const onSubmit = async (data:FormValues) => {
     try {
-      await forgotPassword({ email: getValues('email') }).unwrap()
+      await forgotPassword({ email: data.email }).unwrap()
       setAlertActive('An email has been sent to you', 'success')
       navigate('/')
-    } catch (error: unknown) {
+    } catch (error:unknown) {
       const err = error as {
         data: {
           message: string

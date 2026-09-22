@@ -6,6 +6,16 @@ import { useAppContext } from '../../../hooks/useAppContext'
 import { FlexColumn } from '../../utils/FlexColumn'
 import Button from '../../shared/buttons/Button'
 /**
+ * Form values managed by the profile picture upload form.
+ *
+ * @property {FileList} profilePicture - Collection of files selected by the
+ * user for the new profile picture. The first file in the collection is
+ * uploaded.
+ */
+type FormValues = {
+  profilePicture: FileList
+}
+/**
  * Renders a form for uploading a new profile picture for the current user.
  *
  * The component obtains the target user ID from the route parameters and
@@ -26,7 +36,7 @@ const UploadProfilePicture = () => {
   const { userId } = useParams()
   const { setAlertActive, setModalInactive } = useAppContext()
   const [ uploadProfilePicture ] = useUploadProfilePictureMutation()
-  const { register, handleSubmit } = useForm()
+  const { register, handleSubmit } = useForm<FormValues>()
 /**
  * Handles submission of the profile picture upload form.
  *
@@ -43,7 +53,7 @@ const UploadProfilePicture = () => {
  * @returns {Promise<void>} A promise that resolves after the upload flow
  * has completed.
  */
-  const onSubmit = async (data) => {
+  const onSubmit = async (data:FormValues) => {
     try {
       const file = data.profilePicture?.[0]
       if (!file) {
@@ -55,11 +65,14 @@ const UploadProfilePicture = () => {
       await uploadProfilePicture({ userId, formData }).unwrap()
       setAlertActive('Enjoy your new profile picture', 'success')
       setModalInactive()
-    } catch (error: any) {
-      setAlertActive(
-        error.data?.message || 'Failed to upload profile picture',
-        'error'
-      )
+    } catch (error: unknown) {
+      const err = error as {
+        data?: {
+          message?: string
+        }
+        error?: string
+      }
+      setAlertActive( err.data?.message ?? err.error ?? 'Failed to upload profile picture', 'error' )
     }
   }
   return (

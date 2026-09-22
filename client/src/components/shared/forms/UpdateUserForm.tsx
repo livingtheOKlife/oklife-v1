@@ -61,7 +61,7 @@ type Props = {
  * @returns {JSX.Element} The user-details update form containing inputs for
  * the user's first name, surname, username, and email address.
  */
-const UpdateUserForm = (props: Props) => {
+const UpdateUserForm = (props:Props) => {
   const { userInfo } = useSelector((state:AuthStateType) => state.auth)
   const { setAlertActive } = useAppContext()
   const [ updateUser, { isLoading } ] = useUpdateUserMutation()
@@ -92,7 +92,7 @@ const UpdateUserForm = (props: Props) => {
       dispatch(setCredentials(res))
       setAlertActive('User details updated successfully', 'success')
       props.setUpdateUserFormActive(!props.updateUserFormActive)
-    } catch (error: unknown) {
+    } catch (error:unknown) {
       const err = error as {
         data?: {
           message?: string

@@ -6,6 +6,16 @@ import { useAppContext } from '../../../hooks/useAppContext'
 import { FlexColumn } from '../../utils/FlexColumn'
 import Button from '../../shared/buttons/Button'
 /**
+ * Form values managed by the banner picture upload form.
+ *
+ * @property {FileList} bannerPicture - Collection of files selected by the
+ * user for the new banner picture. The first file in the collection is
+ * uploaded.
+ */
+type FormValues = {
+  bannerPicture: FileList
+}
+/**
  * Renders a form for uploading a new banner picture for the current user.
  *
  * The component obtains the target user ID from the route parameters and
@@ -26,7 +36,7 @@ const UploadBannerPicture = () => {
   const { userId } = useParams()
   const { setAlertActive, setModalInactive } = useAppContext()
   const [ uploadBannerPicture ] = useUploadBannerPictureMutation()
-  const { register, handleSubmit } = useForm()
+  const { register, handleSubmit } = useForm<FormValues>()
 /**
  * Handles submission of the banner picture upload form.
  *
@@ -38,12 +48,11 @@ const UploadBannerPicture = () => {
  * fails, the returned error message is displayed through the global alert
  * system.
  *
- * @param {Record<string, FileList>} data - Form data containing the
- * selected banner picture.
+ * @param {FormValues} data - Form data containing the selected banner picture.
  * @returns {Promise<void>} A promise that resolves after the upload flow
  * has completed.
  */
-  const onSubmit = async (data) => {
+  const onSubmit = async (data:FormValues) => {
     try {
       const file = data.bannerPicture?.[0]
       if (!file) {
@@ -55,11 +64,14 @@ const UploadBannerPicture = () => {
       await uploadBannerPicture({ userId, formData }).unwrap()
       setAlertActive('Enjoy your new banner picture', 'success')
       setModalInactive()
-    } catch (error: any) {
-      setAlertActive(
-        error.data.message || 'Failed to upload banner picture',
-        'error'
-      )
+    } catch (error: unknown) {
+      const err = error as {
+        data?: {
+          message?: string
+        }
+        error?: string
+      }
+      setAlertActive( err.data?.message ?? err.error ?? 'Failed to upload banner picture', 'error' )
     }
   }
   return (

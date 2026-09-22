@@ -60,7 +60,7 @@ const ProfilePicture = (props: Props) => {
           backgroundImage: `url('${props.user.profilePicture}')`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
-          backgroundRepeat: 'none'
+          backgroundRepeat: 'no-repeat'
         }}></Box>
       }
     </FlexCenter>

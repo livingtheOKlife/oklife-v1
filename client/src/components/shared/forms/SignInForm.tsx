@@ -12,6 +12,16 @@ import EmailInput from './inputs/EmailInput'
 import PasswordInput from './inputs/PasswordInput'
 import FormButton from '../../../components/shared/forms/utils/FormButton'
 /**
+ * Form values managed by the sign-in form.
+ *
+ * @property {string} email - Email address associated with the user's account.
+ * @property {string} password - Password used to authenticate the user.
+ */
+type FormValues = {
+  email: string
+  password: string
+}
+/**
  * Renders the sign-in form used to authenticate an existing user.
  *
  * The form collects the user's email address and password and submits them
@@ -38,9 +48,8 @@ const SignInForm = () => {
   const {
     register,
     formState: { errors },
-    getValues,
     handleSubmit
-  } = useForm({
+  } = useForm<FormValues>({
     defaultValues: {
       email: '',
       password: ''
@@ -62,16 +71,16 @@ const SignInForm = () => {
  * @returns {Promise<void>} A promise that resolves when the authentication
  * request and resulting state updates have completed.
  */
-  const onSubmit = async () => {
+  const onSubmit = async (data:FormValues) => {
     try {
       const res = await signIn({
-        email: getValues('email'),
-        password: getValues('password')
+        email: data.email,
+        password: data.password
       }).unwrap()
       dispatch(setCredentials({...res}))
       setAlertActive(`Welcome back!`, 'success')
       navigate('/')
-    } catch (error: unknown) {
+    } catch (error:unknown) {
       const err = error as {
         data: {
           message: string

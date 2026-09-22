@@ -1,15 +1,23 @@
-import { useDispatch } from 'react-redux'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { MdDraw } from 'react-icons/md'
 import { useAppContext } from '../../../hooks/useAppContext'
 import { useResetPasswordMutation } from '../../../api/authApiSlice'
-import { setCredentials } from '../../../api/authSlice'
 import FormWidget from '../../../components/shared/forms/utils/FormWidget'
 import { FormControl } from '../../../components/shared/forms/utils/FormControl'
 import PasswordInput from './inputs/PasswordInput'
 import ConfirmPasswordInput from './inputs/ConfirmPasswordInput'
 import FormButton from '../../../components/shared/forms/utils/FormButton'
+/**
+ * Form values managed by the reset-password form.
+ *
+ * @property {string} password - New password selected by the user.
+ * @property {string} confirmPassword - Confirmation of the new password.
+ */
+type FormValues = {
+  password: string
+  confirmPassword: string
+}
 /**
  * Renders the reset-password form used to set a new account password.
  *
@@ -37,9 +45,8 @@ const ResetPasswordForm = () => {
   const {
     register,
     formState: { errors },
-    getValues,
     handleSubmit
-  } = useForm({
+  } = useForm<FormValues>({
     defaultValues: {
       password: '',
       confirmPassword: '',
@@ -47,7 +54,6 @@ const ResetPasswordForm = () => {
     mode: 'all'
   })
   const navigate = useNavigate()
-  const dispatch = useDispatch()
 /**
  * Handles submission of the reset-password form.
  *
@@ -69,16 +75,15 @@ const ResetPasswordForm = () => {
  * @returns {Promise<void>} Resolves after the password-reset operation has
  * completed or its error has been handled.
  */
-  const onSubmit = async () => {
-    if (getValues('password') !== getValues('confirmPassword')) {
+  const onSubmit = async (data:FormValues) => {
+    if (data.password !== data.confirmPassword) {
       setAlertActive('Passwords do not match', 'error')
     } else {
       try {
-        const res = await resetPassword({ token: token, password: getValues('password') }).unwrap()
-        dispatch(setCredentials({...res}))
+        await resetPassword({ token: token, password: data.password }).unwrap()
         setAlertActive('Password reset successfully!', 'success')
-        navigate('/')
-      } catch (error: unknown) {
+        navigate('/sign-in')
+      } catch (error:unknown) {
         const err = error as {
           data: {
             message: string
