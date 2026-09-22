@@ -1,5 +1,6 @@
 import mongoose from 'mongoose'
 import bcrypt from 'bcryptjs'
+import Blog from './blog.model.js'
 
 const userSchema = mongoose.Schema(
   {
@@ -54,10 +55,10 @@ const userSchema = mongoose.Schema(
         ref: 'User',
       },
     ],
-    posts: [
+    blogs: [
       {
         type: mongoose.Schema.Types.ObjectId,
-        ref: 'Post',
+        ref: 'Blog',
       },
     ],
     profilePicture: {
