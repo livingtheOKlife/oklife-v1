@@ -1,4 +1,4 @@
-import { Box, useMediaQuery, useTheme } from '@mui/material'
+import { Box, useMediaQuery, useTheme, type SxProps, type Theme } from '@mui/material'
 import Spinner from '../Spinner'
 /**
  * Props accepted by the {@link Button} component.
@@ -17,6 +17,7 @@ import Spinner from '../Spinner'
 type Props = {
   type?: string
   isLoading?: boolean
+  sx?: SxProps<Theme>
   onClick?: () => void
   children: React.ReactNode
 }
@@ -61,10 +62,11 @@ const Button = (props: Props) => {
   const { palette } = useTheme()
   const darkMode = useMediaQuery('(prefers-color-scheme: dark)')
   return (
-    <Box component='div' style={{
+    <Box component='div' sx={{
       display: 'flex',
       justifyContent: 'center',
-      width: '100%'
+      width: '100%',
+      ...props.sx
     }}>
       {
         props.isLoading ? <Spinner type={props.type} />

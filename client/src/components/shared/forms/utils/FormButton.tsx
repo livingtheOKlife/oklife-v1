@@ -40,7 +40,9 @@ type Props = {
  */
 const FormButton = (props: Props) => {
   return (
-    <Button type='submit' isLoading={props.isLoading}>
+    <Button type='submit' isLoading={props.isLoading} sx={{
+      margin: '1rem 0'
+    }}>
       {props.children}
     </Button>
   )

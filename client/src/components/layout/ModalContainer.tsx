@@ -8,6 +8,7 @@ import UploadProfilePicture from './modal/UploadProfilePicture'
 import UploadBannerPicture from './modal/UploadBannerPicture'
 import ViewBannerPicture from './modal/ViewBannerPicture'
 import ViewProfilePicture from './modal/ViewProfilePicture'
+import CreateBlog from './modal/CreateBlog'
 /**
  * Renders the application's modal overlay and its active modal content.
  *
@@ -57,7 +58,8 @@ const ModalContainer = () => {
           state.modal.type === 'upload-profile-picture' ? <UploadProfilePicture />
           : state.modal.type === 'view-profile-picture' ? <ViewProfilePicture />
           : state.modal.type === 'upload-banner-picture' ? <UploadBannerPicture />
-          : state.modal.type === 'view-banner-picture' && <ViewBannerPicture />
+          : state.modal.type === 'view-banner-picture' ? <ViewBannerPicture />
+          : state.modal.type === 'create-blog' && <CreateBlog />
         }
       </FlexColumn>
     </AbsoluteFull>

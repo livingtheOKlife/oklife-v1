@@ -17,6 +17,7 @@ import UpdatePasswordPage from './pages/UpdatePasswordPage.tsx'
 import ProfilePage from './pages/ProfilePage.tsx'
 import AccountSettingsPage from './pages/AccountSettingsPage.tsx'
 import SearchResultsPage from './pages/SearchResultsPage.tsx'
+import FeedPage from './pages/FeedPage.tsx'
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -33,6 +34,7 @@ const router = createBrowserRouter(
       <Route path='/profile/:userId' element={<ProfilePage />} />
       <Route path='/account-settings/:userId' element={<AccountSettingsPage />} />
       <Route path='/search-results' element={<SearchResultsPage />} />
+      <Route path='/feed' element={<FeedPage />} />
     </Route>
   )
 )
