@@ -47,7 +47,35 @@ export const getBlogs = async (req, res) => {
         'user',
         'username firstName surname profilePicture isEmailVerified',
       )
-      res.status(200).json({ success: true, blogs })
+      res.status(200).json({
+        success: true,
+        blogs,
+      })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
+
+export const getBlogsByUser = async (req, res) => {
+  const { userId } = req.params
+  try {
+    const user = await User.findById(userId)
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found',
+      })
+    } else {
+      const blogs = await Blog.find({ user: userId }).populate(
+        'user',
+        'username firstName surname profilePicture isEmailVerified',
+      )
+      res.status(200).json({
+        success: true,
+        blogs,
+      })
     }
   } catch (error) {
     res.status(400)
