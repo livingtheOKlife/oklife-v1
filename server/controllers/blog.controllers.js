@@ -29,3 +29,28 @@ export const createBlog = async (req, res) => {
     throw new Error(error)
   }
 }
+
+export const getBlogs = async (req, res) => {
+  const { userId } = req.params
+  try {
+    const user = await User.findById(userId)
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found',
+      })
+    } else {
+      const blockedUsers = user.blockedList.map((id) => id.toString())
+      const blogs = await Blog.find({
+        user: { $nin: blockedUsers },
+      }).populate(
+        'user',
+        'username firstName surname profilePicture isEmailVerified',
+      )
+      res.status(200).json({ success: true, blogs })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
