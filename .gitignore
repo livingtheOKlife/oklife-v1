@@ -26,3 +26,4 @@ dist-ssr
 #me
 .env
 index.css.map
+storage/
