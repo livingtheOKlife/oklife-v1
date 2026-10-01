@@ -1,5 +1,8 @@
 import { Box, useTheme } from '@mui/material'
-import { Link } from 'react-router-dom'
+import { useEffect } from 'react'
+import { useSelector } from 'react-redux'
+import { Link, useNavigate } from 'react-router-dom'
+import type { AuthStateType } from '../store'
 import MainContainer from '../components/layout/MainContainer'
 import OKlife from '../components/shared/OKlife'
 /**
@@ -12,6 +15,13 @@ import OKlife from '../components/shared/OKlife'
  * and authentication navigation links.
  */
 const HomePage = () => {
+  const { userInfo } = useSelector((state:AuthStateType) => state.auth)
+  const navigate = useNavigate()
+  useEffect(() => {
+    if (userInfo) {
+      navigate('/feed')
+    }
+  }, [navigate, userInfo])
   const { palette } = useTheme()
   return (
     <MainContainer>

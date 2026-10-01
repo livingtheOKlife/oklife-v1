@@ -8,7 +8,14 @@ export const blogApiSlice = apiSlice.injectEndpoints({
         method: 'POST',
         body: data
       }),
-      invalidatesTags: (result, error, { userId }) => [
+      invalidatesTags: (result, error, { data }) => [
+        { type: 'User', id: data },
+        { type: 'Blog', id: data }
+      ]
+    }),
+    getBlogs: builder.query({
+      query: (userId) => `/api/blog/get-blogs/${userId}`,
+      providesTags: (result, error, userId) => [
         { type: 'User', id: userId },
         { type: 'Blog', id: userId }
       ]
@@ -16,4 +23,4 @@ export const blogApiSlice = apiSlice.injectEndpoints({
   })
 })
 
-export const { useCreateBlogMutation } = blogApiSlice
+export const { useCreateBlogMutation, useGetBlogsQuery } = blogApiSlice
