@@ -3,6 +3,8 @@ import { useGetUserQuery } from '../api/userApiSlice'
 import MainContainer from '../components/layout/MainContainer'
 import ProfileIdentity from '../components/shared/profile/ProfileIdentity'
 import Spinner from '../components/shared/Spinner'
+import { useGetBlogsByUserQuery } from '../api/blogApiSlice'
+import BlogFeed from '../components/shared/BlogFeed'
 /**
  * Renders a user's profile page.
  *
@@ -17,18 +19,23 @@ import Spinner from '../components/shared/Spinner'
 const ProfilePage = () => {
   const { userId } = useParams()
   const {
-    data,
-    isLoading,
-    isError,
+    data: blogFeedData,
+    isLoading: blogFeedLoading,
+    isError: blogFeedError
+  } = useGetBlogsByUserQuery(userId)
+  const {
+    data: profileIdentityData,
+    isLoading: profileIdentityLoading,
+    isError: profileIdentityError,
   } = useGetUserQuery(userId)
-  if (isLoading) {
+  if (profileIdentityLoading || blogFeedLoading) {
     return (
       <MainContainer>
         <Spinner />
       </MainContainer>
     )
   }
-  if (isError) {
+  if (profileIdentityError || blogFeedError) {
     return (
       <MainContainer>
         <span>Failed to load profile</span>
@@ -37,7 +44,8 @@ const ProfilePage = () => {
   }
   return (
     <MainContainer>
-      <ProfileIdentity user={data.user} />
+      <ProfileIdentity user={profileIdentityData.user} />
+      <BlogFeed blogs={blogFeedData.blogs} />
     </MainContainer>
   )
 }

@@ -33,6 +33,7 @@ const MainContainer = (props: Props) => {
     <FlexColumn component='main' id='main-container' sx={{
       height: '100%',
       width: '100%',
+      padding: '0 0 1.5rem 0',
       overflowY: 'scroll'
     }}>
       {props.children}

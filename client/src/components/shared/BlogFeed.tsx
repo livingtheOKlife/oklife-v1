@@ -15,6 +15,7 @@ type BlogData = {
   caption: string
   images: string[]
   likes: string[]
+  createdAt: string
   user: User
 }
 
@@ -23,6 +24,7 @@ type Props = {
 }
 
 const BlogFeed = (props: Props) => {
+  const blogs = [...props.blogs].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   return (
     <FlexColumn component='ul' style={{
       gap: '1rem',
@@ -32,7 +34,7 @@ const BlogFeed = (props: Props) => {
       margin: '0 1rem'
     }}>
       {
-        props.blogs.map((blog) => (
+        blogs.map((blog) => (
           <Blog blog={blog} key={blog._id} />
         ))
       }

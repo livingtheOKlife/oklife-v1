@@ -19,8 +19,15 @@ export const blogApiSlice = apiSlice.injectEndpoints({
         { type: 'User', id: userId },
         { type: 'Blog', id: userId }
       ]
+    }),
+    getBlogsByUser: builder.query({
+      query: (userId) => `/api/blog/get-blogs-by-user/${userId}`,
+      providesTags: (result, error, userId) => [
+        { type: 'User', id: userId },
+        { type: 'Blog', id: userId }
+      ]
     })
   })
 })
 
-export const { useCreateBlogMutation, useGetBlogsQuery } = blogApiSlice
+export const { useCreateBlogMutation, useGetBlogsQuery, useGetBlogsByUserQuery } = blogApiSlice
