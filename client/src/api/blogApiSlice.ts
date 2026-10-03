@@ -4,7 +4,7 @@ export const blogApiSlice = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     createBlog: builder.mutation({
       query: (data) => ({
-        url: `/api/blog/create-blog`,
+        url: '/api/blog/create-blog',
         method: 'POST',
         body: data
       }),
@@ -26,8 +26,24 @@ export const blogApiSlice = apiSlice.injectEndpoints({
         { type: 'User', id: userId },
         { type: 'Blog', id: userId }
       ]
+    }),
+    updateBlog: builder.mutation({
+      query: ({ blogId, data }) => ({
+        url: `/api/blog/update-blog/${blogId}`,
+        method: 'PUT',
+        body: data
+      }),
+      invalidatesTags: (result, error, { userId, blogId }) => [
+        { type: 'Blog', id: blogId },
+        { type: 'Blog', id: userId }
+      ]
     })
   })
 })
 
-export const { useCreateBlogMutation, useGetBlogsQuery, useGetBlogsByUserQuery } = blogApiSlice
+export const {
+  useCreateBlogMutation,
+  useGetBlogsQuery,
+  useGetBlogsByUserQuery,
+  useUpdateBlogMutation
+} = blogApiSlice

@@ -24,7 +24,7 @@ const FeedPage = () => {
     data,
     isLoading,
     isError
-  } = useGetBlogsQuery(userInfo.user._id)
+  } = useGetBlogsQuery(userInfo?.user._id ?? '', {skip: !userInfo})
   if (isLoading) {
     return (
       <MainContainer>
@@ -39,7 +39,6 @@ const FeedPage = () => {
       </MainContainer>
     )
   }
-  console.log(data.blogs)
   return (
     <MainContainer>
       <FlexColumn component='div' sx={{

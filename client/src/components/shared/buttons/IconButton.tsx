@@ -11,6 +11,7 @@ import { Box, useTheme, type SxProps, type Theme } from '@mui/material'
  */
 type Props = {
   sx?: SxProps<Theme>
+  type?: 'button'
   onClick: () => void
   children: React.ReactNode
 }
@@ -50,7 +51,7 @@ type Props = {
 const IconButton = (props: Props) => {
   const { palette } = useTheme()
   return (
-    <Box component='button' type='button' sx={{
+    <Box component='button' type={props.type} sx={{
       display: 'flex',
       padding: '0.5rem',
       fontSize: '20px',
