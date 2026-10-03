@@ -1,5 +1,5 @@
 import { FlexColumn } from '../utils/FlexColumn'
-import Blog from './Blog'
+import Blog from './blogs/Blog'
 
 type User = {
   _id: string
@@ -27,6 +27,7 @@ const BlogFeed = (props: Props) => {
   const blogs = [...props.blogs].sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
   return (
     <FlexColumn component='ul' style={{
+      alignSelf: 'center',
       gap: '1rem',
       height: '100%',
       width: '100%',

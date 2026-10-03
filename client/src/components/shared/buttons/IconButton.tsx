@@ -1,4 +1,4 @@
-import { Box, useTheme, type SxProps, type Theme } from '@mui/material'
+import { Box, useMediaQuery, useTheme, type SxProps, type Theme } from '@mui/material'
 /**
  * Props accepted by the {@link IconButton} component.
  *
@@ -50,11 +50,14 @@ type Props = {
  */
 const IconButton = (props: Props) => {
   const { palette } = useTheme()
+  const darkMode = useMediaQuery('(prefers-color-scheme: dark')
   return (
     <Box component='button' type={props.type} sx={{
       display: 'flex',
       padding: '0.5rem',
-      fontSize: '20px',
+      border: darkMode ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.06)',
+      borderRadius: '4px',
+      fontSize: '18px',
       color: palette.text.primary,
       ...props.sx
     }} onClick={props.onClick}>

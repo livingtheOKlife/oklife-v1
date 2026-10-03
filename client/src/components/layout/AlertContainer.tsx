@@ -38,8 +38,8 @@ const AlertContainer = () => {
       gap: '0.5rem',
       maxWidth:'80%',
       padding: '0.5rem 0.5rem 1rem 0.5rem',
-      backgroundColor: palette.background.default,
-      boxShadow:'rgba(53, 62, 65, 0.16) 0px 7px 29px 0px',
+      background: palette.card.light,
+      boxShadow: 'rgba(0, 0, 0, 0.16) 0px 8px 24px',
       animation: 'toast-pop 3.64s forwards ease-out'
     }}>
       {

@@ -74,8 +74,8 @@ const SearchContainer = () => {
       gap: '0.5rem',
       maxWidth:'80%',
       padding: '0.5rem',
-      borderRadius: '6px',
-      backgroundColor: palette.background.default,
+      backgroundColor: palette.card.light,
+      boxShadow: 'rgba(0, 0, 0, 0.16) 0px 8px 24px',
       animation: 'search-pop 0.32s forwards ease-out'
     }}>
       <form onSubmit={handleSubmit(onSubmit)}>
