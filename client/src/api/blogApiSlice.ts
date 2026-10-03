@@ -37,12 +37,23 @@ export const blogApiSlice = apiSlice.injectEndpoints({
         { type: 'Blog', id: blogId },
         { type: 'Blog', id: userId }
       ]
+    }),
+    deleteBlog: builder.mutation({
+      query: ({ blogId }) => ({
+        url: `/api/blog/delete-blog/${blogId}`,
+        method: 'DELETE'
+      }),
+      invalidatesTags: (result, error, { userId, blogId }) => [
+        { type: 'Blog', id: blogId },
+        { type: 'Blog', id: userId }
+      ]
     })
   })
 })
 
 export const {
   useCreateBlogMutation,
+  useDeleteBlogMutation,
   useGetBlogsQuery,
   useGetBlogsByUserQuery,
   useUpdateBlogMutation

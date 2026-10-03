@@ -6,8 +6,8 @@ import { useNavigate } from 'react-router-dom'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import IconButton from './buttons/IconButton'
-import { MdEdit, MdEditOff, MdSave } from 'react-icons/md'
-import { useUpdateBlogMutation } from '../../api/blogApiSlice'
+import { MdDelete, MdEdit, MdEditOff, MdSave } from 'react-icons/md'
+import { useDeleteBlogMutation, useUpdateBlogMutation } from '../../api/blogApiSlice'
 import { useAppContext } from '../../hooks/useAppContext'
 import Button from './buttons/Button'
 import type { AuthStateType } from '../../store'
@@ -42,7 +42,8 @@ const Blog = (props: Props) => {
   const { userInfo } = useSelector((state:AuthStateType) => state.auth)
   const navigate = useNavigate()
   const [ edit, setEdit ] = useState(false)
-  const [ updateBlog, { isLoading } ] = useUpdateBlogMutation()
+  const [ updateBlog, { isLoading:isLoading } ] = useUpdateBlogMutation()
+  const [ deleteBlog ] = useDeleteBlogMutation()
   const { setAlertActive } = useAppContext()
   const {
     register,
@@ -53,6 +54,22 @@ const Blog = (props: Props) => {
       caption: props.blog.caption
     }
   })
+  const onDelete = async () => {
+    try {
+      await deleteBlog({
+        blogId: props.blog._id
+      })
+      setAlertActive('Blog deleted successfully', 'success')
+    } catch (error:unknown) {
+      const err = error as {
+        data?: {
+          message?: string
+        }
+        error?: string
+      }
+      setAlertActive(err.data?.message ?? err.error ?? 'Failed to delete blog', 'error')
+    }
+  }
   const onSubmit = async () => {
     try {
       await updateBlog({
@@ -94,13 +111,21 @@ const Blog = (props: Props) => {
           fontSize: '12px'
         }} />
         {
-          userInfo.user._id === props.blog.user._id &&
-            <IconButton onClick={() => setEdit(!edit)}>
-              {
-                edit ? <MdEditOff fontSize='1rem' />
-                : <MdEdit fontSize='1rem' />
-              }
-            </IconButton>
+          userInfo && userInfo.user._id === props.blog.user._id &&
+            <Box component='div' sx={{
+              display: 'flex',
+              gap: '0.5rem'
+            }}>
+              <IconButton onClick={onDelete}>
+                <MdDelete fontSize='1rem' />
+              </IconButton>
+              <IconButton onClick={() => setEdit(!edit)}>
+                {
+                  edit ? <MdEditOff fontSize='1rem' />
+                  : <MdEdit fontSize='1rem' />
+                }
+              </IconButton>
+            </Box>
         }
       </Box>
       <Box component={edit ? 'form' : 'div'} sx={{
