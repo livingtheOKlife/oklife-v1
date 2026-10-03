@@ -82,3 +82,28 @@ export const getBlogsByUser = async (req, res) => {
     throw new Error(error)
   }
 }
+
+export const updateBlog = async (req, res) => {
+  const { blogId } = req.params
+  const { caption } = req.body
+  try {
+    const blog = await Blog.findById(blogId)
+    if (!blog) {
+      res.status(404).json({
+        success: false,
+        message: 'Blog not found',
+      })
+    } else {
+      blog.caption = caption
+      blog.save()
+      res.status(200).json({
+        success: true,
+        message: 'Blog updated successfully',
+        blog,
+      })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
