@@ -107,3 +107,35 @@ export const updateBlog = async (req, res) => {
     throw new Error(error)
   }
 }
+
+export const deleteBlog = async (req, res) => {
+  const { blogId } = req.params
+  try {
+    const blog = await Blog.findById(blogId)
+    const user = await User.findById(blog.user._id)
+    if (!blog) {
+      res.status(404).json({
+        success: false,
+        message: 'Blog not found',
+      })
+    } else if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found',
+      })
+    } else {
+      user.blogs = user.blogs.filter(
+        (blogId) => blogId.toString() !== blog._id.toString(),
+      )
+      await user.save()
+      await blog.deleteOne()
+      res.status(200).json({
+        success: true,
+        message: 'Post deleted successfully',
+      })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
