@@ -2,6 +2,7 @@ import { Card } from '../../utils/Card'
 import { useState } from 'react'
 import BlogHeader from './BlogHeader'
 import BlogMain from './BlogMain'
+import BlogFooter from './BlogFooter'
 
 type User = {
   _id: string
@@ -30,6 +31,7 @@ const Blog = (props: Props) => {
     <Card component='li'>
       <BlogHeader blog={props.blog} edit={edit} setEdit={setEdit} />
       <BlogMain blog={props.blog} edit={edit} setEdit={setEdit} />
+      <BlogFooter blog={props.blog} />
     </Card>
   )
 }

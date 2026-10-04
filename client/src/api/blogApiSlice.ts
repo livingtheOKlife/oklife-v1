@@ -56,6 +56,17 @@ export const blogApiSlice = apiSlice.injectEndpoints({
       invalidatesTags: (result, error, { userId }) => [
         { type: 'Blog', id: userId }
       ]
+    }),
+    likeBlog: builder.mutation({
+      query: ({ blogId, data }) => ({
+        url: `/api/blog/like-blog/${blogId}`,
+        method: 'POST',
+        body: data
+      }),
+      invalidatesTags: (result, error, { blogId, userId }) => [
+        { type: 'Blog', id: blogId },
+        { type: 'Blog', id: userId }
+      ]
     })
   })
 })
@@ -66,5 +77,6 @@ export const {
   useDeleteBlogMutation,
   useGetBlogsQuery,
   useGetBlogsByUserQuery,
+  useLikeBlogMutation,
   useUpdateBlogMutation
 } = blogApiSlice
