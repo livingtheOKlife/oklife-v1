@@ -171,3 +171,38 @@ export const createBlogWithImages = async (req, res) => {
     throw new Error(error)
   }
 }
+
+export const likeBlog = async (req, res) => {
+  const { blogId } = req.params
+  const { userId } = req.body
+  try {
+    const blog = await Blog.findById(blogId)
+    const user = await User.findById(userId)
+    if (!blog) {
+      res.status(404).json({
+        success: false,
+        message: 'Blog not found',
+      })
+    } else if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found',
+      })
+    } else if (blog.likes.includes(userId)) {
+      res.status(400).json({
+        success: false,
+        message: 'You have already liked this blog',
+      })
+    } else {
+      blog.likes.push(userId)
+      await blog.save()
+      res.status(200).json({
+        success: true,
+        message: 'Blog liked successfully',
+      })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
