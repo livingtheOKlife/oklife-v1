@@ -1,5 +1,6 @@
 import User from '../models/user.model.js'
 import Blog from '../models/blog.model.js'
+import generateFileUrl from '../utils/generateFileUrl.util.js'
 
 export const createBlog = async (req, res) => {
   const { userId, caption } = req.body
@@ -132,6 +133,37 @@ export const deleteBlog = async (req, res) => {
       res.status(200).json({
         success: true,
         message: 'Post deleted successfully',
+      })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
+
+export const createBlogWithImages = async (req, res) => {
+  const { userId } = req.params
+  const { caption } = req.body
+  const files = req.files
+  try {
+    const user = await User.findById(userId)
+    if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found',
+      })
+    } else {
+      const images = files.map((file) => generateFileUrl(file.filename))
+      const newBlog = new Blog({
+        user: userId,
+        caption,
+        images,
+      })
+      await newBlog.save()
+      res.status(201).json({
+        success: true,
+        message: 'Blog create successfully',
+        blog: newBlog,
       })
     }
   } catch (error) {
