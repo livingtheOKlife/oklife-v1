@@ -4,6 +4,7 @@ import { MdSave } from 'react-icons/md'
 import { useUpdateBlogMutation } from '../../../api/blogApiSlice'
 import { useAppContext } from '../../../hooks/useAppContext'
 import { useForm } from 'react-hook-form'
+import BlogGallery from './BlogGallery'
 
 type FormValues = {
   caption: string
@@ -75,6 +76,9 @@ const BlogMain = (props: Props) => {
       borderTop: darkMode ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.06)',
       borderBottom: darkMode ? '1px solid rgba(255, 255, 255, 0.06)' : '1px solid rgba(0, 0, 0, 0.06)'
     }} onSubmit={handleSubmit(onSubmit)}>
+      {
+        props.blog.images.length > 0 && <BlogGallery blog={props.blog} />
+      }
       {
         !props.edit ? <span>{props.blog.caption}</span>
         : <>

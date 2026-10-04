@@ -16,7 +16,6 @@ export const blogApiSlice = apiSlice.injectEndpoints({
     getBlogs: builder.query({
       query: (userId) => `/api/blog/get-blogs/${userId}`,
       providesTags: (result, error, userId) => [
-        { type: 'User', id: userId },
         { type: 'Blog', id: userId }
       ]
     }),
@@ -47,12 +46,23 @@ export const blogApiSlice = apiSlice.injectEndpoints({
         { type: 'Blog', id: blogId },
         { type: 'Blog', id: userId }
       ]
+    }),
+    createBlogWithImages: builder.mutation({
+      query: ({ userId, data }) => ({
+        url: `/api/blog/create-blog/${userId}`,
+        method: 'POST',
+        body: data
+      }),
+      invalidatesTags: (result, error, { userId }) => [
+        { type: 'Blog', id: userId }
+      ]
     })
   })
 })
 
 export const {
   useCreateBlogMutation,
+  useCreateBlogWithImagesMutation,
   useDeleteBlogMutation,
   useGetBlogsQuery,
   useGetBlogsByUserQuery,
