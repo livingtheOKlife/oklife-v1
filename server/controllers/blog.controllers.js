@@ -132,7 +132,7 @@ export const deleteBlog = async (req, res) => {
       await blog.deleteOne()
       res.status(200).json({
         success: true,
-        message: 'Post deleted successfully',
+        message: 'blog deleted successfully',
       })
     }
   } catch (error) {
@@ -199,6 +199,41 @@ export const likeBlog = async (req, res) => {
       res.status(200).json({
         success: true,
         message: 'Blog liked successfully',
+      })
+    }
+  } catch (error) {
+    res.status(400)
+    throw new Error(error)
+  }
+}
+
+export const unlikeBlog = async (req, res) => {
+  const { blogId } = req.params
+  const { userId } = req.body
+  try {
+    const blog = await Blog.findById(blogId)
+    const user = await User.findById(userId)
+    if (!blog) {
+      res.status(404).json({
+        success: false,
+        message: 'Blog not found',
+      })
+    } else if (!user) {
+      res.status(404).json({
+        success: false,
+        message: 'User not found',
+      })
+    } else if (!blog.likes.includes(userId)) {
+      res.status(400).json({
+        success: false,
+        message: 'You do not like this blog',
+      })
+    } else {
+      blog.likes = blog.likes.filter((id) => id.toString() !== userId)
+      await blog.save()
+      res.status(200).json({
+        success: true,
+        message: 'You no longer like this blog',
       })
     }
   } catch (error) {

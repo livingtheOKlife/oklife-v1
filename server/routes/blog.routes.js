@@ -7,6 +7,7 @@ import {
   getBlogs,
   getBlogsByUser,
   likeBlog,
+  unlikeBlog,
   updateBlog,
 } from '../controllers/blog.controllers.js'
 
@@ -23,5 +24,6 @@ router.post(
   createBlogWithImages,
 )
 router.post('/like-blog/:blogId', likeBlog)
+router.post('/unlike-blog/:blogId', unlikeBlog)
 
 export default router
