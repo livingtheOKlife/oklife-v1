@@ -21,7 +21,7 @@ const LikeButton = (props: Props) => {
   const onLike = async () => {
     try {
       await likeBlog({ blogId: props.blog._id, data: { userId: userInfo.user._id } }).unwrap()
-      setAlertActive('Post liked successfully', 'success')
+      setAlertActive('Blog liked successfully', 'success')
     } catch (error:unknown) {
       const err = error as {
         data?: {
